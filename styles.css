@@ -1148,10 +1148,12 @@ details.rm-cat .rm-cat-meta{display:flex;align-items:center;gap:10px}
 
 /* Hero intro video: mute/unmute toggle */
 .hero-video-wrap{position:relative}
-.hero-video-sound{position:absolute;bottom:16px;right:16px;width:40px;height:40px;border-radius:50%;
+.hero-video-sound,.hero-video-play,.hero-video-full{position:absolute;bottom:16px;right:16px;width:40px;height:40px;border-radius:50%;
   background:color-mix(in srgb, var(--bg) 55%, transparent);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb, var(--text) 18%, transparent);
   color:var(--text);font-size:17px;display:grid;place-items:center;cursor:pointer;transition:.15s ease}
-.hero-video-sound:hover{background:color-mix(in srgb, var(--bg) 75%, transparent);transform:scale(1.06)}
+.hero-video-play{right:64px}
+.hero-video-full{right:112px}
+.hero-video-sound:hover,.hero-video-play:hover,.hero-video-full:hover{background:color-mix(in srgb, var(--bg) 75%, transparent);transform:scale(1.06)}
 .ontology-more-chip{display:inline-block;margin-left:8px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--info) 14%,transparent);color:color-mix(in srgb,var(--info) 80%,var(--foreground));font-size:12px;font-weight:600;border:1px solid color-mix(in srgb,var(--info) 35%,transparent);vertical-align:middle}
 /* Ontology Graph PR2 (epic #359): clustered graph UI - halos, edge labels, pinned detail panel */
 
