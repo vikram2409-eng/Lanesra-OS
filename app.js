@@ -9990,49 +9990,76 @@ function bindHomeVideoCarousel(root){
  const dotsWrap=car.querySelector('#heroCarouselDots');
  const label=root.querySelector('#heroCarouselLabel');
  const sound=car.querySelector('#heroCarouselSound');
+ const playBtn=car.querySelector('#heroCarouselPlay');
+ const fullBtn=car.querySelector('#heroCarouselFullscreen');
  let idx=slides.findIndex(s=>s.classList.contains('active')); if(idx<0)idx=0;
  let muted=true;
- let paused=false;
+ // Honour prefers-reduced-motion: no autoplay, no tour - show the first frame
+ // and let the viewer press play.
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let paused=reduce;
+ // The hero plays a tour: each video plays once, then advances to the next and
+ // wraps around. Manual interaction (arrows, dots) stops the tour and loops the
+ // chosen video so it never freezes.
+ let autoAdvance=!reduce;
+ let switching=false;
  const vid=s=>s.querySelector('video');
  function ensureSrc(s){const v=vid(s);if(!v)return;const src=v.querySelector('source[data-src]');if(src){src.src=src.getAttribute('data-src');src.removeAttribute('data-src');v.load();}}
+ function setPlayIcon(){if(!playBtn)return;playBtn.textContent=paused?'▶':'⏸';playBtn.setAttribute('aria-pressed',String(!paused));playBtn.setAttribute('aria-label',paused?'Play video':'Pause video');}
  function show(n){
+  switching=true;
   n=(n+slides.length)%slides.length;
   slides.forEach((s,i)=>{const v=vid(s);const on=i===n;s.classList.toggle('active',on);
    if(!v)return;
-   if(on){ensureSrc(s);v.muted=muted;if(paused){try{v.pause();}catch(e){}}else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}
+   if(on){ensureSrc(s);v.muted=muted;v.loop=!autoAdvance;if(paused){try{v.pause();}catch(e){}}else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}
    else{try{v.pause();}catch(e){}}
   });
   idx=n;
   if(label)label.textContent=slides[n].getAttribute('data-label')||'';
   if(dotsWrap)Array.prototype.forEach.call(dotsWrap.children,(d,i)=>d.classList.toggle('active',i===n));
+  switching=false;
  }
+ slides.forEach(s=>{const v=vid(s);if(!v)return;
+  // Tour: when the active video finishes, advance to the next one.
+  v.addEventListener('ended',()=>{if(autoAdvance&&!paused&&vid(slides[idx])===v)show(idx+1);});
+  // Keep the play/pause button honest with the real state of the active video.
+  const sync=()=>{if(switching||vid(slides[idx])!==v)return;paused=v.paused;setPlayIcon();};
+  v.addEventListener('play',sync);v.addEventListener('pause',sync);
+ });
  if(dotsWrap){
   dotsWrap.innerHTML=slides.map((s,i)=>`<button type="button" class="hero-dot${i===idx?' active':''}" data-i="${i}" aria-label="Show ${(s.getAttribute('data-label')||'video').replace(/"/g,'')}"></button>`).join('');
-  dotsWrap.querySelectorAll('.hero-dot').forEach(d=>d.addEventListener('click',()=>show(Number(d.dataset.i))));
+  dotsWrap.querySelectorAll('.hero-dot').forEach(d=>d.addEventListener('click',()=>{autoAdvance=false;show(Number(d.dataset.i));}));
  }
  const prev=car.querySelector('#heroCarouselPrev'),next=car.querySelector('#heroCarouselNext');
- if(prev)prev.addEventListener('click',()=>show(idx-1));
- if(next)next.addEventListener('click',()=>show(idx+1));
+ if(prev)prev.addEventListener('click',()=>{autoAdvance=false;show(idx-1);});
+ if(next)next.addEventListener('click',()=>{autoAdvance=false;show(idx+1);});
  if(sound)sound.addEventListener('click',()=>{
   muted=!muted;const v=vid(slides[idx]);if(v)v.muted=muted;
   sound.textContent=muted?'🔇':'🔊';
   sound.setAttribute('aria-pressed',String(!muted));
   sound.setAttribute('aria-label',muted?'Unmute video sound':'Mute video sound');
  });
- const playBtn=car.querySelector('#heroCarouselPlay');
  if(playBtn)playBtn.addEventListener('click',()=>{
   paused=!paused;const v=vid(slides[idx]);
   if(v){if(paused){try{v.pause();}catch(e){}}else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}
-  playBtn.textContent=paused?'▶':'⏸';
-  playBtn.setAttribute('aria-pressed',String(!paused));
-  playBtn.setAttribute('aria-label',paused?'Play video':'Pause video');
+  setPlayIcon();
  });
- const fullBtn=car.querySelector('#heroCarouselFullscreen');
- if(fullBtn)fullBtn.addEventListener('click',()=>{
-  const v=vid(slides[idx]);if(!v)return;
-  const req=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen||v.msRequestFullscreen;
-  if(req){try{req.call(v);}catch(e){}}
- });
+ if(fullBtn){
+  fullBtn.addEventListener('click',()=>{
+   if(document.fullscreenElement){const ex=document.exitFullscreen||document.webkitExitFullscreen;if(ex){try{ex.call(document);}catch(e){}}return;}
+   const v=vid(slides[idx]);if(!v)return;
+   v.setAttribute('controls','');
+   const req=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen||v.msRequestFullscreen;
+   if(req){try{req.call(v);}catch(e){}}
+  });
+  document.addEventListener('fullscreenchange',()=>{
+   const fs=!!document.fullscreenElement;
+   fullBtn.textContent=fs?'✕':'⛶';
+   fullBtn.setAttribute('aria-label',fs?'Exit full screen':'Full screen');
+   if(!fs)slides.forEach(s=>{const v=vid(s);if(v)v.removeAttribute('controls');});
+  });
+ }
+ setPlayIcon();
  show(idx);
 }
 function bindHeroIntroSound(){
