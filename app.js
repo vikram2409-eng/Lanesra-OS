@@ -10027,6 +10027,12 @@ function bindHomeVideoCarousel(root){
   playBtn.setAttribute('aria-pressed',String(!paused));
   playBtn.setAttribute('aria-label',paused?'Play video':'Pause video');
  });
+ const fullBtn=car.querySelector('#heroCarouselFullscreen');
+ if(fullBtn)fullBtn.addEventListener('click',()=>{
+  const v=vid(slides[idx]);if(!v)return;
+  const req=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen||v.msRequestFullscreen;
+  if(req){try{req.call(v);}catch(e){}}
+ });
  show(idx);
 }
 function bindHeroIntroSound(){
