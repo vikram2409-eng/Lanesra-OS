@@ -3,7 +3,7 @@ id: WP-0717
 title: Three more warehouse lanes and lane templates
 phase: 7
 epic: E7.6 Shipped lanes
-status: ready
+status: in_progress
 owner: muse
 planned_for: muse
 depends_on: [WP-0707, WP-0710]
@@ -13,9 +13,9 @@ editions: [demo]
 editions_reason: The warehouse is a demo showcase that proves the platform scales to any vertical app, not a shipped product app. The reusable building blocks it is built on - Process Lanes, Blueprint, the runner, authoring/visual builder and the template mechanism - already ship in desktop and Team Workspace (WP-0703..0718). The warehouse-specific lanes themselves are demo-only by design (owner decision 2026-11-27).
 delivered: []
 docs: [process-lanes]
-branch: 
+branch: wp/WP-0717-warehouse-demo-accelerator
 pr: 
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # WP-0717 — Three more warehouse lanes and lane templates
