@@ -1,10 +1,19 @@
 # Lanesra OS
 
 <p align="center">
-  <a href="https://lanesraos.com/demo"><img src="media/readme-screenshot.png" alt="Lanesra OS — the out-of-the-box sales workspace dashboard running on sample data in the online demo" width="900"></a>
+  <a href="https://lanesraos.com/demo/foundry"><img src="media/readme-foundry.png" alt="Lanesra OS Agent Foundry — build, govern, observe and improve named AI agents, with eval scores and a live optimization run, in the online demo" width="900"></a>
 </p>
 
-<p align="center"><em>The out-of-the-box sales workspace, running live in the <a href="https://lanesraos.com/demo">online demo</a> — no install, no account. <a href="https://lanesraos.com/demos">See all three demos →</a></em></p>
+<p align="center"><em>The <strong>Agent Foundry</strong> — design, govern, observe and improve AI agents on data you control. Try it live: <a href="https://lanesraos.com/demo/foundry">Agent Foundry demo →</a></em></p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><a href="https://lanesraos.com/demo"><img src="media/readme-screenshot.png" alt="Lanesra OS sales workspace dashboard on sample data" width="100%"></a><br><em>Sales workspace — <a href="https://lanesraos.com/demo">Standard demo →</a></em></td>
+    <td align="center" width="50%"><a href="https://lanesraos.com/demo/warehouse"><img src="media/readme-warehouse.png" alt="Lanesra OS warehouse operations app with Process Lanes in progress" width="100%"></a><br><em>Warehouse app (Process Lanes) — <a href="https://lanesraos.com/demo/warehouse">Warehouse demo →</a></em></td>
+  </tr>
+</table>
+
+<p align="center"><em>Three live demos — no install, no account. <a href="https://lanesraos.com/demos">See all →</a></em></p>
 
 [![License: MIT](https://img.shields.io/github/license/vikram2409-eng/Lanesra-OS)](LICENSE)
 [![Latest desktop release](https://img.shields.io/github/v/release/vikram2409-eng/Lanesra-OS?include_prereleases&label=desktop%20release)](https://github.com/vikram2409-eng/Lanesra-OS/releases)
