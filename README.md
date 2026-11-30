@@ -1,5 +1,11 @@
 # Lanesra OS
 
+<p align="center">
+  <a href="https://lanesraos.com/demo"><img src="media/readme-screenshot.png" alt="Lanesra OS — the out-of-the-box sales workspace dashboard running on sample data in the online demo" width="900"></a>
+</p>
+
+<p align="center"><em>The out-of-the-box sales workspace, running live in the <a href="https://lanesraos.com/demo">online demo</a> — no install, no account. <a href="https://lanesraos.com/demos">See all three demos →</a></em></p>
+
 [![License: MIT](https://img.shields.io/github/license/vikram2409-eng/Lanesra-OS)](LICENSE)
 [![Latest desktop release](https://img.shields.io/github/v/release/vikram2409-eng/Lanesra-OS?include_prereleases&label=desktop%20release)](https://github.com/vikram2409-eng/Lanesra-OS/releases)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
