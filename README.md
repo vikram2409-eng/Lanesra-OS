@@ -33,6 +33,10 @@ Lanesra OS is a free, open-source, self-hosted platform for building business ap
     <td align="center" width="50%"><img src="media/readme-admin.png" alt="Admin control center — settings, setup progress and recent changes across custom objects, fields, business rules, workflows, agents and integrations" width="100%"><br><em>Admin control center — configure objects, fields, rules, workflows and agents</em></td>
     <td align="center" width="50%"><img src="media/readme-object360.png" alt="Object 360 — a record-level ontology graph for one company, showing linked contacts, quotes, invoices, contracts, business rules, workflows and AI agents" width="100%"><br><em>Object 360 — every record's live relationship graph (records, rules, workflows, agents)</em></td>
   </tr>
+  <tr>
+    <td align="center" width="50%"><img src="media/readme-admin-agents.png" alt="AI Agent Foundry — admin-defined AI agents, each with its own actions, skills, memory, guardrails, delegation and ontology scope, on a Draft/Test/Published lifecycle" width="100%"><br><em>AI Agent Foundry — named agents with actions, skills, memory, guardrails and delegation</em></td>
+    <td align="center" width="50%"><img src="media/readme-admin-ontology.png" alt="Ontology Graph — the workspace data model as an interactive graph of objects, fields, relationships, rules, workflows and agents, with impact and lineage tracing" width="100%"><br><em>Ontology Graph — the whole data model as one traceable graph (impact &amp; lineage)</em></td>
+  </tr>
 </table>
 
 ## Features
