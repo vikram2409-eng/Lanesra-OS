@@ -1,5 +1,20 @@
 # Lanesra OS
 
+<p align="center">
+  <a href="https://lanesraos.com/demo/foundry"><img src="media/readme-foundry.png" alt="Lanesra OS Agent Foundry — build, govern, observe and improve named AI agents, with eval scores and a live optimization run, in the online demo" width="900"></a>
+</p>
+
+<p align="center"><em>The <strong>Agent Foundry</strong> — design, govern, observe and improve AI agents on data you control. Try it live: <a href="https://lanesraos.com/demo/foundry">Agent Foundry demo →</a></em></p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><a href="https://lanesraos.com/demo"><img src="media/readme-screenshot.png" alt="Lanesra OS sales workspace dashboard on sample data" width="100%"></a><br><em>Sales workspace — <a href="https://lanesraos.com/demo">Standard demo →</a></em></td>
+    <td align="center" width="50%"><a href="https://lanesraos.com/demo/warehouse"><img src="media/readme-warehouse.png" alt="Lanesra OS warehouse operations app with Process Lanes in progress" width="100%"></a><br><em>Warehouse app (Process Lanes) — <a href="https://lanesraos.com/demo/warehouse">Warehouse demo →</a></em></td>
+  </tr>
+</table>
+
+<p align="center"><em>Three live demos — no install, no account. <a href="https://lanesraos.com/demos">See all →</a></em></p>
+
 [![License: MIT](https://img.shields.io/github/license/vikram2409-eng/Lanesra-OS)](LICENSE)
 [![Latest desktop release](https://img.shields.io/github/v/release/vikram2409-eng/Lanesra-OS?include_prereleases&label=desktop%20release)](https://github.com/vikram2409-eng/Lanesra-OS/releases)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -10,6 +25,19 @@
 Lanesra OS is a free, open-source, self-hosted platform for building business applications — and for creating, governing, and orchestrating the AI agents that run on them. Shape the workspace itself with no-code tools: your own record types, relationships, screens, business rules, and automations. Define named AI agents with real tool access to your data, guardrailed by a policy engine and tool-call firewall, and chain agents and workflows into orchestrated pipelines with human-in-the-loop approvals. Connect it to everything else you run through an Integration Hub, or expose your data to external agents through a native MCP server. A complete sales app ships out of the box — alongside 11 ready-made industry apps you can install instead of building from scratch. Run it privately on Windows (offline, no cloud account, no licence key), share it with a small team over your local network, or try it instantly online with no install at all.
 
 **[Try the demo](https://lanesraos.com/demo)** · **[Download](#download)** · **[Features](#features)** · **[Docs](desktop/README.md)** · **[Contributing](CONTRIBUTING.md)**
+
+## A look inside
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><img src="media/readme-admin.png" alt="Admin control center — settings, setup progress and recent changes across custom objects, fields, business rules, workflows, agents and integrations" width="100%"><br><em>Admin control center — configure objects, fields, rules, workflows and agents</em></td>
+    <td align="center" width="50%"><img src="media/readme-object360.png" alt="Object 360 — a record-level ontology graph for one company, showing linked contacts, quotes, invoices, contracts, business rules, workflows and AI agents" width="100%"><br><em>Object 360 — every record's live relationship graph (records, rules, workflows, agents)</em></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="media/readme-admin-agents.png" alt="AI Agent Foundry — admin-defined AI agents, each with its own actions, skills, memory, guardrails, delegation and ontology scope, on a Draft/Test/Published lifecycle" width="100%"><br><em>AI Agent Foundry — named agents with actions, skills, memory, guardrails and delegation</em></td>
+    <td align="center" width="50%"><img src="media/readme-admin-ontology.png" alt="Ontology Graph — the workspace data model as an interactive graph of objects, fields, relationships, rules, workflows and agents, with impact and lineage tracing" width="100%"><br><em>Ontology Graph — the whole data model as one traceable graph (impact &amp; lineage)</em></td>
+  </tr>
+</table>
 
 ## Features
 
