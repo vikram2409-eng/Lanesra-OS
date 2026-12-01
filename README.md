@@ -26,6 +26,15 @@ Lanesra OS is a free, open-source, self-hosted platform for building business ap
 
 **[Try the demo](https://lanesraos.com/demo)** · **[Download](#download)** · **[Features](#features)** · **[Docs](desktop/README.md)** · **[Contributing](CONTRIBUTING.md)**
 
+## A look inside
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><img src="media/readme-admin.png" alt="Admin control center — settings, setup progress and recent changes across custom objects, fields, business rules, workflows, agents and integrations" width="100%"><br><em>Admin control center — configure objects, fields, rules, workflows and agents</em></td>
+    <td align="center" width="50%"><img src="media/readme-object360.png" alt="Object 360 — a record-level ontology graph for one company, showing linked contacts, quotes, invoices, contracts, business rules, workflows and AI agents" width="100%"><br><em>Object 360 — every record's live relationship graph (records, rules, workflows, agents)</em></td>
+  </tr>
+</table>
+
 ## Features
 
 **AI Agent Foundry — agents that run directly on your real data:**
